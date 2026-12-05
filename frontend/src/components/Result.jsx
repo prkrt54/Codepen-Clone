@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
-import { useContext } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { DataContext } from '../context/DataProvider'
 
-const Result = () => {
+const Result = ({ autoRun, runRequest }) => {
 
     const [src, setSrc] = useState('');
+    const previousRunRequest = useRef(runRequest);
 
     const {html, css, js} = useContext(DataContext);
 
@@ -17,12 +17,25 @@ const Result = () => {
     `
 
     useEffect(() => {
+        if (!autoRun) {
+            return;
+        }
+
         const timeout = setTimeout(() =>{
             setSrc(srcCode);
         }, 1000)
 
         return () => clearTimeout(timeout);
-    }, [html, css, js]);
+    }, [autoRun, srcCode]);
+
+    useEffect(() => {
+        if (previousRunRequest.current === runRequest) {
+            return;
+        }
+
+        previousRunRequest.current = runRequest;
+        setSrc(srcCode);
+    }, [runRequest, srcCode]);
 
   return (
     <>
@@ -33,6 +46,7 @@ const Result = () => {
           frameBorder={0}
           width='100%'
           height='100%'
+          className='block h-full w-full border-0 bg-[#0b1020]'
         />
     </>
   )

@@ -10,11 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
     "@remixicon/react": "^4.6.0",
     "@tailwindcss/vite": "^4.1.7",
-    "codemirror": "^5.65.19",
+    "jszip": "^3.10.2",
     "react": "^18.2.0",
-    "react-codemirror2": "^8.0.1",
     "react-dom": "^18.2.0",
     "tailwindcss": "^4.1.7"
   },
