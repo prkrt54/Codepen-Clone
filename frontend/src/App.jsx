@@ -421,14 +421,14 @@ ${html}
                 ref={resetCancelRef}
                 type="button"
                 onClick={() => setIsResetModalOpen(false)}
-                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-slate-700 px-4 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-slate-700 px-4 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-violet-400"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmReset}
-                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg bg-violet-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg bg-violet-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-violet-500 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-violet-300"
               >
                 Reset Code
               </button>
